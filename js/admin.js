@@ -14,6 +14,10 @@ const bulkStock = document.querySelector("[data-bulk-stock]");
 const bulkBadge = document.querySelector("[data-bulk-badge]");
 const exportCsvButton = document.querySelector("[data-export-csv]");
 const importCsvInput = document.querySelector("[data-import-csv]");
+const lowStockAlertsEl = document.querySelector("[data-low-stock-alerts]");
+const enquiryAnalyticsEl = document.querySelector("[data-enquiry-analytics]");
+const reviewModerationEl = document.querySelector("[data-review-moderation]");
+const collectionManagementEl = document.querySelector("[data-collection-management]");
 
 const STORAGE_BUCKET = "product-images";
 const FALLBACK_IMAGE = "assets/images/products/classic-gold-necklace.svg";
@@ -140,6 +144,48 @@ async function loadAdminProducts() {
   renderAdminProducts();
 }
 
+
+async function loadAdminInsights() {
+  const [reviewsResult, enquiriesResult, collectionsResult] = await Promise.all([
+    supabaseClient.from("product_reviews").select("*").order("created_at", { ascending: false }).limit(20),
+    supabaseClient.from("enquiries").select("*").order("created_at", { ascending: false }).limit(30),
+    supabaseClient.from("collections").select("*").order("display_order", { ascending: true }),
+  ]);
+  reviewsCache = reviewsResult.data || [];
+  enquiriesCache = enquiriesResult.data || [];
+  collectionsCache = collectionsResult.data || [];
+  [reviewsResult.error, enquiriesResult.error, collectionsResult.error].filter(Boolean).forEach((error) => console.warn(error));
+}
+
+function renderAdminInsights() {
+  if (lowStockAlertsEl) {
+    const lowStock = productsCache.filter((product) => Number(product.stock_quantity || 0) <= 5).slice(0, 6);
+    lowStockAlertsEl.innerHTML = lowStock.length ? lowStock.map((product) => `<div class="insight-row"><span>${product.name}</span><strong>${Number(product.stock_quantity || 0)} left</strong></div>`).join("") : '<p class="admin-empty">No low stock alerts.</p>';
+  }
+  if (enquiryAnalyticsEl) {
+    const byProduct = enquiriesCache.reduce((map, enquiry) => { const key = enquiry.product_name || "General enquiry"; map[key] = (map[key] || 0) + 1; return map; }, {});
+    const rows = Object.entries(byProduct).slice(0, 6);
+    enquiryAnalyticsEl.innerHTML = rows.length ? rows.map(([name, count]) => `<div class="insight-row"><span>${name}</span><strong>${count}</strong></div>`).join("") : '<p class="admin-empty">No tracked enquiries yet.</p>';
+  }
+  if (reviewModerationEl) {
+    reviewModerationEl.innerHTML = reviewsCache.length ? reviewsCache.slice(0, 6).map((review) => `<div class="insight-card"><div><strong>${review.customer_name}</strong><span> ${review.rating}/5</span></div><p>${review.comment || "No comment"}</p><button class="small-btn" type="button" data-review-toggle="${review.id}" data-review-visible="${!review.is_visible}">${review.is_visible ? "Hide" : "Show"}</button></div>`).join("") : '<p class="admin-empty">No reviews to moderate.</p>';
+  }
+  if (collectionManagementEl) {
+    collectionManagementEl.innerHTML = collectionsCache.length ? collectionsCache.map((collection) => `<div class="insight-row"><span>${collection.name}</span><button class="small-btn" type="button" data-collection-toggle="${collection.id}" data-collection-visible="${!collection.is_visible}">${collection.is_visible ? "Visible" : "Hidden"}</button></div>`).join("") : '<p class="admin-empty">Default collections will appear after running the migration.</p>';
+  }
+}
+
+async function updateReviewVisibility(reviewId, isVisible) {
+  const { error } = await supabaseClient.from("product_reviews").update({ is_visible: isVisible }).eq("id", reviewId);
+  if (error) return showAdminMessage(error.message, "error");
+  await loadAdminProducts();
+}
+
+async function updateCollectionVisibility(collectionId, isVisible) {
+  const { error } = await supabaseClient.from("collections").update({ is_visible: isVisible }).eq("id", collectionId);
+  if (error) return showAdminMessage(error.message, "error");
+  await loadAdminProducts();
+}
 function animateNumber(element, value) {
   let start = 0;
   const duration = 450;
@@ -200,8 +246,8 @@ function renderAdminProducts() {
   } else {
     adminProducts.innerHTML = visible.map((product) => {
       const status = getInventoryStatus(product);
-      const badges = [product.is_new && "New", product.is_best_seller && "Best Seller", product.is_sale && "Sale", product.is_limited && "Limited"].filter(Boolean).join(" • ");
-      return `<article class="admin-product"><input type="checkbox" value="${product.id}" data-select-product /><div class="product-image-wrap admin-image-wrap"><img src="${product.image_url || FALLBACK_IMAGE}" alt="${product.name}" class="product-image" loading="lazy" draggable="false" /></div><div class="admin-product-info"><div class="admin-product-title"><h3>${product.name}</h3><span class="stock-badge ${status.className}">${status.label}</span></div><p>${product.category} | ${formatPrice(product.price)} | Stock: ${product.stock_quantity}</p><p>${badges || "No badges"}</p><label class="stock-editor">Quick stock <input type="number" min="0" step="1" value="${product.stock_quantity}" data-stock-input="${product.id}" /></label></div><div class="admin-actions"><button class="small-btn" type="button" data-edit-id="${product.id}">Edit</button><button class="small-btn" type="button" data-toggle-id="${product.id}">${product.is_visible ? "Hide" : "Show"}</button><button class="small-btn danger" type="button" data-delete-id="${product.id}">Delete</button></div></article>`;
+      const badges = [product.is_featured && "Featured", product.is_new && "New", product.is_best_seller && "Best Seller", product.is_sale && "Sale", product.is_limited && "Limited"].filter(Boolean).join(" | ");
+      return `<article class="admin-product"><input type="checkbox" value="${product.id}" data-select-product /><div class="product-image-wrap admin-image-wrap"><img src="${product.image_url || FALLBACK_IMAGE}" alt="${product.name}" class="product-image" loading="lazy" draggable="false" /></div><div class="admin-product-info"><div class="admin-product-title"><h3>${product.name}</h3><span class="stock-badge ${status.className}">${status.label}</span></div><p>${product.category} | ${formatPrice(product.price)} | Stock: ${product.stock_quantity}</p><p>${badges || "No badges"}</p><label class="stock-editor">Quick stock <input type="number" min="0" step="1" value="${product.stock_quantity}" data-stock-input="${product.id}" /></label></div><div class="admin-actions"><button class="small-btn" type="button" data-edit-id="${product.id}">Edit</button><button class="small-btn" type="button" data-feature-id="${product.id}">${product.is_featured ? "Unfeature" : "Feature"}</button><button class="small-btn" type="button" data-toggle-id="${product.id}">${product.is_visible ? "Hide" : "Show"}</button><button class="small-btn danger" type="button" data-delete-id="${product.id}">Delete</button></div></article>`;
     }).join("");
   }
   paginationEl.innerHTML = `<button class="small-btn" type="button" data-page="prev" ${currentPage === 1 ? "disabled" : ""}>Prev</button><span>Page ${currentPage} of ${pages}</span><button class="small-btn" type="button" data-page="next" ${currentPage === pages ? "disabled" : ""}>Next</button>`;
@@ -303,4 +349,6 @@ bulkStock.addEventListener("change", () => bulkStock.value !== "" && updateProdu
 bulkBadge.addEventListener("change", () => bulkBadge.value && updateProducts(getSelectedIds(), { [bulkBadge.value]: true }));
 exportCsvButton.addEventListener("click", exportCsv);
 importCsvInput.addEventListener("change", () => importCsv(importCsvInput.files[0]));
+reviewModerationEl?.addEventListener("click", (event) => { const button = event.target.closest("[data-review-toggle]"); if (button) updateReviewVisibility(button.dataset.reviewToggle, button.dataset.reviewVisible === "true"); });
+collectionManagementEl?.addEventListener("click", (event) => { const button = event.target.closest("[data-collection-toggle]"); if (button) updateCollectionVisibility(button.dataset.collectionToggle, button.dataset.collectionVisible === "true"); });
 loadAdminProducts();

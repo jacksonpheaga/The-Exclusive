@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/images/brand/logo.png" />
     <meta name="description" content="Your saved jewellery favourites from The Exclusive." />
     <link rel="canonical" href="https://theexclusive.example.com/wishlist.html" />
     <meta property="og:title" content="Wishlist | The Exclusive" />
@@ -21,7 +22,7 @@
     <header class="site-header" id="home">
       <nav class="nav container" aria-label="Primary navigation">
         <a class="logo" href="index.html" aria-label="The Exclusive home">
-          <span class="logo-mark">TE</span>
+          <span class="logo-mark"><img src="assets/images/brand/logo.png" alt="" aria-hidden="true" /></span>
           <span>The Exclusive</span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -50,11 +51,11 @@
       <div class="product-modal" data-product-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
         <div class="modal-backdrop" data-close-modal></div>
         <article class="modal-panel">
-          <button class="modal-close" type="button" data-close-modal aria-label="Close product details">×</button>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close product details">&times;</button>
           <div class="modal-gallery">
-            <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Previous image">‹</button>
+            <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Previous image">&lsaquo;</button>
             <div class="modal-image-stage" data-modal-stage></div>
-            <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Next image">›</button>
+            <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Next image">&rsaquo;</button>
             <div class="modal-thumbs" data-modal-thumbs></div>
           </div>
           <div class="modal-info" data-modal-info></div>
@@ -66,10 +67,7 @@
     <footer class="footer" id="contact">
       <div class="container footer-inner">
         <div>
-          <a class="logo footer-logo" href="index.html">
-            <span class="logo-mark">TE</span>
-            <span>The Exclusive</span>
-          </a>
+          <a class="footer-logotype" href="index.html" aria-label="The Exclusive home"><img src="assets/images/brand/logotype.png" alt="The Exclusive" /></a>
           <p>Elegant jewellery and accessories for every occasion.</p>
         </div>
         <a class="btn btn-secondary" data-footer-whatsapp href="https://wa.me/26778244407" target="_blank" rel="noopener">Contact on WhatsApp</a>

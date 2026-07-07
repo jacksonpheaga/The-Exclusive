@@ -3,19 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/images/brand/logo.png" />
     <meta
       name="description"
-      content="Shop The Exclusive jewellery catalogue for elegant earrings, bracelets, necklaces, rings, sets, and accessories. Enquire and order through WhatsApp."
+      content="Discover The Exclusive, a premium Botswana jewellery brand experience with curated earrings, necklaces, rings, wedding pieces, gifts, wishlist saves, and secure WhatsApp ordering."
     />
     <link rel="canonical" href="https://theexclusive.example.com/" />
-    <meta property="og:title" content="The Exclusive | Elegant Jewellery" />
-    <meta property="og:description" content="A premium jewellery catalogue with WhatsApp enquiries." />
+    <meta property="og:title" content="The Exclusive | Premium Jewellery in Botswana" />
+    <meta property="og:description" content="Shop curated jewellery collections and elegant pieces with secure WhatsApp ordering." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/images/products/classic-gold-necklace.svg" />
+    <meta property="og:image" content="assets/images/brand/logotype.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="The Exclusive | Elegant Jewellery" />
-    <meta name="twitter:description" content="Browse elegant jewellery and enquire through WhatsApp." />
-    <title>The Exclusive | Elegant Jewellery</title>
+    <meta name="twitter:title" content="The Exclusive | Premium Jewellery in Botswana" />
+    <meta name="twitter:description" content="Browse elegant jewellery collections and order through WhatsApp." />
+    <title>The Exclusive | Premium Jewellery in Botswana</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,11 +25,18 @@
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
+  <body class="is-loading">
+    <div id="site-loader" class="site-loader" aria-label="Loading The Exclusive" role="status">
+      <div class="loader-content">
+        <div class="loader-logo">The Exclusive</div>
+        <div class="loader-line"></div>
+        <p>Elegant Jewellery</p>
+      </div>
+    </div>
     <header class="site-header" id="home">
       <nav class="nav container" aria-label="Primary navigation">
         <a class="logo" href="#home" aria-label="The Exclusive home">
-          <span class="logo-mark">TE</span>
+          <span class="logo-mark"><img src="assets/images/brand/logo.png" alt="" aria-hidden="true" /></span>
           <span>The Exclusive</span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -38,6 +46,7 @@
         </button>
         <div class="nav-links" data-nav-links>
           <a href="#home">Home</a>
+          <a href="#collections">Collections</a>
           <a href="#products">Products</a>
           <a href="#order">How to Order</a>
           <a href="#contact">Contact</a>
@@ -51,27 +60,34 @@
       <section class="hero section">
         <div class="hero-inner container">
           <div class="hero-copy">
-            <p class="eyebrow">Jewellery, gifts, and refined accessories</p>
-            <h1>Elegant Jewellery for Every Occasion</h1>
+            <p class="eyebrow">Premium jewellery, personal service</p>
+            <h1>The Exclusive Jewellery Experience</h1>
             <p>
-              Discover stylish earrings, bracelets, necklaces, rings, and accessories selected
-              for everyday beauty, celebrations, gifting, and confident finishing touches.
+              Curated pieces for weddings, gifting, evening styling, and everyday polish,
+              supported by fast Botswana-based WhatsApp ordering.
             </p>
-            <a class="btn btn-primary" href="#products">Shop the Collection</a>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#products">Shop the Collection</a>
+              <a class="btn btn-secondary" data-footer-whatsapp href="https://wa.me/26778244407" target="_blank" rel="noopener">Order on WhatsApp</a>
+            </div>
+            <div class="hero-trust-strip" aria-label="The Exclusive trust highlights">
+              <span>Authentic styling</span>
+              <span>Fast response</span>
+              <span>Carefully selected</span>
+            </div>
           </div>
-          <div class="hero-showcase" aria-label="Featured jewellery preview">
+          <div class="hero-showcase" aria-label="Jewellery preview">
             <img
               src="assets/images/products/classic-gold-necklace.svg"
               alt="Classic gold necklace from The Exclusive"
             />
             <div class="hero-badge">
-              <span>Curated</span>
-              <strong>Luxury Finds</strong>
+              <span>New Season</span>
+              <strong>Luxury Edit</strong>
             </div>
           </div>
         </div>
       </section>
-
       <section class="filter-bar" aria-label="Product categories">
         <div class="filter-shell container">
           <button class="filter-arrow" type="button" aria-label="Scroll categories left" data-filter-prev>
@@ -94,7 +110,7 @@
 
       <section class="section products-section container" id="products">
         <div class="section-heading">
-          <p class="eyebrow">Featured pieces</p>
+          <p class="eyebrow">Catalogue</p>
           <h2>Shop by Your Style</h2>
           <p>Browse our current collection, then enquire directly on WhatsApp to confirm availability.</p>
         </div>
@@ -150,7 +166,7 @@
         <div class="container">
           <div class="section-heading">
             <p class="eyebrow">Why choose us</p>
-            <h2>Polished Pieces, Personal Service</h2>
+            <h2>Trusted, Personal, and Carefully Curated</h2>
           </div>
           <div class="feature-grid">
             <article class="feature">
@@ -221,11 +237,11 @@
       <div class="product-modal" data-product-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
         <div class="modal-backdrop" data-close-modal></div>
         <article class="modal-panel">
-          <button class="modal-close" type="button" data-close-modal aria-label="Close product details">×</button>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close product details">&times;</button>
           <div class="modal-gallery">
-            <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Previous image">‹</button>
+            <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Previous image">&lsaquo;</button>
             <div class="modal-image-stage" data-modal-stage></div>
-            <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Next image">›</button>
+            <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Next image">&rsaquo;</button>
             <div class="modal-thumbs" data-modal-thumbs></div>
           </div>
           <div class="modal-info" data-modal-info></div>
@@ -237,10 +253,7 @@
     <footer class="footer" id="contact">
       <div class="container footer-inner">
         <div>
-          <a class="logo footer-logo" href="#home">
-            <span class="logo-mark">TE</span>
-            <span>The Exclusive</span>
-          </a>
+          <a class="footer-logotype" href="#home" aria-label="The Exclusive home"><img src="assets/images/brand/logotype.png" alt="The Exclusive" /></a>
           <p>Elegant jewellery and accessories for every occasion.</p>
         </div>
         <a class="btn btn-secondary" data-footer-whatsapp href="https://wa.me/26778244407?text=Hello%20The%20Exclusive%2C%20I%20would%20like%20to%20enquire%20about%20your%20jewellery%20collection." target="_blank" rel="noopener">
@@ -253,5 +266,6 @@
     <script src="js/supabase-config.js"></script>
     <script type="application/ld+json" data-schema-json></script>
     <script src="js/main.js"></script>
+    <script src="js/loader.js"></script>
   </body>
 </html>

@@ -40,6 +40,53 @@ the-exclusive-jewellery/
         |-- products/
 ```
 
+
+## Database Migration Setup
+
+The production Supabase migration lives here:
+
+```text
+supabase/migrations/001_initial_schema.sql
+```
+
+To run it:
+
+1. Open your Supabase project.
+2. Go to **SQL Editor**.
+3. Open `supabase/migrations/001_initial_schema.sql` from this project.
+4. Copy the full SQL file into Supabase SQL Editor.
+5. Click **Run**.
+
+The migration is safe to run again because it uses:
+
+- `create table if not exists`
+- `alter table ... add column if not exists`
+- `create index if not exists`
+- `drop policy if exists` before recreating policies
+- `drop trigger if exists` before recreating the products `updated_at` trigger
+- `on conflict do nothing` for seed collections
+
+### Add an Admin User
+
+After creating a Supabase Auth user in **Authentication > Users**, add that user to `public.admin_users` so they can manage products and uploads.
+
+Run this in Supabase SQL Editor, replacing the email:
+
+```sql
+insert into public.admin_users (user_id, email)
+select id, email
+from auth.users
+where email = 'admin@example.com'
+on conflict (user_id) do nothing;
+```
+
+The admin dashboard uses Supabase Auth plus the `admin_users` table. A logged-in user must be present in `admin_users` before product CRUD and storage uploads are allowed by RLS.
+
+### Public Key Safety
+
+The website uses the Supabase anon/publishable key in `js/supabase-config.js`. This is safe in browser code only when Row Level Security is enabled and policies are correctly configured.
+
+Never expose your Supabase `service_role` key in GitHub, frontend JavaScript, HTML, or any public file. The service role key bypasses RLS and must stay private on a secure server only.
 ## 1. Set Up Supabase
 
 1. Create a Supabase project.

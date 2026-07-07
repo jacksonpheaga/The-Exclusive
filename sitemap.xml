@@ -5,6 +5,26 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://theexclusive.example.com/collection.html?collection=Wedding</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://theexclusive.example.com/collection.html?collection=Luxury</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://theexclusive.example.com/collection.html?collection=Everyday</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theexclusive.example.com/collection.html?collection=Gift</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theexclusive.example.com/collection.html?collection=Trending</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://theexclusive.example.com/wishlist.html</loc>
     <priority>0.6</priority>
   </url>

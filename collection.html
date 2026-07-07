@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/images/brand/logo.png" />
+    <meta name="description" content="Shop a curated jewellery collection from The Exclusive with live availability, wishlist saves, and WhatsApp ordering." />
+    <meta property="og:title" content="Collection | The Exclusive" />
+    <meta property="og:description" content="Browse curated jewellery collections from The Exclusive." />
+    <meta property="og:image" content="assets/images/brand/logotype.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Collection | The Exclusive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="is-loading" data-collection-page>
+    <div id="site-loader" class="site-loader" aria-label="Loading The Exclusive" role="status">
+      <div class="loader-content">
+        <div class="loader-logo">The Exclusive</div>
+        <div class="loader-line"></div>
+        <p>Elegant Jewellery</p>
+      </div>
+    </div>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="logo" href="index.html" aria-label="The Exclusive home"><span class="logo-mark"><img src="assets/images/brand/logo.png" alt="" aria-hidden="true" /></span><span>The Exclusive</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="nav-links" data-nav-links>
+          <a href="index.html#collections">Collections</a>
+          <a href="index.html#products">Products</a>
+          <a href="wishlist.html">Wishlist <span data-wishlist-count>0</span></a>
+          <a href="login.html">Admin</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="collection-hero section" data-collection-hero>
+        <div class="container"><p class="eyebrow">Collection</p><h1>Curated Jewellery</h1><p>Loading collection...</p></div>
+      </section>
+      <section class="section products-section container">
+        <div class="catalog-controls collection-controls">
+          <label class="search-field"><span>Search this collection</span><input type="search" data-page-search placeholder="Search by name, category, or description" /></label>
+          <div class="advanced-filters"><label>Sort by<select data-page-sort><option value="newest">Newest</option><option value="highest-price">Highest Price</option><option value="lowest-price">Lowest Price</option><option value="best-rated">Best Rated</option></select></label></div>
+        </div>
+        <div class="product-grid" data-collection-products aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div><a class="footer-logotype" href="index.html" aria-label="The Exclusive home"><img src="assets/images/brand/logotype.png" alt="The Exclusive" /></a><p>Elegant jewellery and accessories for every occasion.</p></div>
+        <a class="btn btn-secondary" data-footer-whatsapp href="https://wa.me/26778244407" target="_blank" rel="noopener">Contact on WhatsApp</a>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script type="application/ld+json" data-schema-json></script>
+    <script src="js/catalog-pages.js"></script>
+    <script src="js/loader.js"></script>
+  </body>
+</html>

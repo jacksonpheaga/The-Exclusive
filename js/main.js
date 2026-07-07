@@ -20,6 +20,9 @@ const modalThumbs = document.querySelector("[data-modal-thumbs]");
 const modalInfo = document.querySelector("[data-modal-info]");
 const relatedProducts = document.querySelector("[data-related-products]");
 const schemaJson = document.querySelector("[data-schema-json]");
+const featuredProductsEl = document.querySelector("[data-featured-products]");
+const bestSellersEl = document.querySelector("[data-best-sellers]");
+const newArrivalsEl = document.querySelector("[data-new-arrivals]");
 
 // Replace this value if the business WhatsApp number changes. Use country code, no plus sign.
 const WHATSAPP_NUMBER = "26778244407";
@@ -110,9 +113,25 @@ function getBadges(product) {
   ].filter(Boolean);
 }
 
+function getProductUrl(product) {
+  return `product.html?id=${encodeURIComponent(product.id)}`;
+}
+
+function createWhatsAppMessage(product, stockStatus) {
+  const basePath = location.pathname.replace(/[^/]*$/, "");
+  return `Hello The Exclusive, I am interested in this product:\n\nProduct: ${product.name}\nCategory: ${product.category}\nPrice: ${formatPrice(product.price)}\nAvailability: ${stockStatus.label}\nLink: ${location.origin}${basePath}${getProductUrl(product)}\nImage: ${getProductImages(product)[0]}\n\nIs it still available?`;
+}
+
 function createWhatsAppLink(product, stockStatus) {
-  const message = `Hello The Exclusive, I am interested in this product:\n\nProduct: ${product.name}\nCategory: ${product.category}\nPrice: ${formatPrice(product.price)}\nAvailability: ${stockStatus.label}\nImage: ${getProductImages(product)[0]}\n\nIs it still available?`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(createWhatsAppMessage(product, stockStatus))}`;
+}
+
+function escapeAttr(value) {
+  return String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function createWhatsAppAttrs(product, stockStatus) {
+  return `href="${createWhatsAppLink(product, stockStatus)}" data-whatsapp-enquiry data-product-id="${product.id}" data-product-name="${escapeAttr(product.name)}" data-message="${escapeAttr(createWhatsAppMessage(product, stockStatus))}" target="_blank" rel="noopener"`;
 }
 
 function updateWishlistCount() {
@@ -205,18 +224,18 @@ function renderProducts() {
         .map((badge) => `<span class="premium-badge">${badge}</span>`)
         .join("");
       const enquiryMarkup = stockStatus.canEnquire
-        ? `<a class="btn btn-card" href="${createWhatsAppLink(product, stockStatus)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`
+        ? `<a class="btn btn-card" ${createWhatsAppAttrs(product, stockStatus)}>Enquire on WhatsApp</a>`
         : `<button class="btn btn-card" type="button" disabled>Sold Out</button>`;
 
       return `
         <article class="product-card fade-up ${stockStatus.className === "sold-out" ? "is-sold-out" : ""}" style="--stagger:${index}">
-          <button class="wishlist-btn ${isFavourited ? "active" : ""}" type="button" data-wishlist-id="${product.id}" aria-label="${isFavourited ? "Remove from" : "Add to"} wishlist">?</button>
-          <button class="product-open" type="button" data-product-id="${product.id}" aria-label="View ${product.name}">
+          <button class="wishlist-btn ${isFavourited ? "active" : ""}" type="button" data-wishlist-id="${product.id}" aria-label="${isFavourited ? "Remove from" : "Add to"} wishlist">&hearts;</button>
+          <a class="product-open" href="${getProductUrl(product)}" aria-label="View ${product.name}">
             <div class="product-image-wrap">
               <img src="${imageUrl}" alt="${product.name}" class="product-image" loading="lazy" draggable="false" />
               ${stockStatus.className === "sold-out" ? '<span class="sold-out-badge">Sold Out</span>' : ""}
             </div>
-          </button>
+          </a>
           <div class="product-content">
             <div class="product-topline">
               <span class="product-category">${product.category}</span>
@@ -225,7 +244,7 @@ function renderProducts() {
             <div class="badge-row">${badges}</div>
             <h3>${product.name}</h3>
             <p>${product.description || "Elegant jewellery selected by The Exclusive."}</p>
-            <div class="rating-line">${getRating(product) ? `? ${getRating(product).toFixed(1)} (${getReviewCount(product)})` : "No reviews yet"}</div>
+            <div class="rating-line">${getRating(product) ? `&#9733; ${getRating(product).toFixed(1)} (${getReviewCount(product)})` : "No reviews yet"}</div>
             <div class="product-meta"><strong>${formatPrice(product.price)}</strong>${enquiryMarkup}</div>
           </div>
         </article>`;
@@ -256,13 +275,28 @@ async function loadProducts() {
   injectSeoSchema();
 }
 
+
+function renderProductRail(container, products, emptyMessage) {
+  if (!container) return;
+  const visible = products.slice(0, 6);
+  container.innerHTML = visible.length
+    ? visible.map((product) => `<a class="mini-product" href="${getProductUrl(product)}"><img src="${getProductImages(product)[0]}" alt="${product.name}" loading="lazy" /><span>${product.name}</span><strong>${formatPrice(product.price)}</strong></a>`).join("")
+    : `<div class="catalog-message">${emptyMessage}</div>`;
+}
+
+function renderHomepageRails() {
+  const newest = [...allProducts].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+  renderProductRail(featuredProductsEl, allProducts.filter((product) => product.is_featured), "Mark products as Featured in admin to show them here.");
+  renderProductRail(bestSellersEl, allProducts.filter((product) => product.is_best_seller), "Mark products as Best Seller in admin to show them here.");
+  renderProductRail(newArrivalsEl, allProducts.filter((product) => product.is_new).concat(newest).filter((product, index, list) => list.findIndex((item) => item.id === product.id) === index), "New arrivals will appear here.");
+}
 function renderCollections() {
   if (!collectionGrid) return;
   collectionGrid.innerHTML = collections
     .map(([title, description, key], index) => `
       <article class="collection-card fade-up" style="--stagger:${index}">
         <img src="${instagramPosts[index % instagramPosts.length][0]}" alt="${title}" loading="lazy" />
-        <div><h3>${title}</h3><p>${description}</p><button class="btn btn-secondary" type="button" data-collection="${key}">Explore</button></div>
+        <div><h3>${title}</h3><p>${description}</p><a class="btn btn-secondary" href="collection.html?collection=${encodeURIComponent(key)}">Explore</a></div>
       </article>`)
     .join("");
 }
@@ -304,7 +338,7 @@ function renderModal() {
   modalThumbs.innerHTML = activeGallery
     .map((src, index) => `<button class="${index === activeImageIndex ? "active" : ""}" type="button" data-thumb-index="${index}"><img src="${src}" alt="${activeProduct.name} view ${index + 1}" /></button>`)
     .join("");
-  modalInfo.innerHTML = `<p class="eyebrow">${activeProduct.category}</p><h2>${activeProduct.name}</h2><p>${activeProduct.description || "Elegant jewellery selected by The Exclusive."}</p><div class="rating-line">${getRating(activeProduct) ? `? ${getRating(activeProduct).toFixed(1)} (${getReviewCount(activeProduct)} reviews)` : "No reviews yet"}</div><strong>${formatPrice(activeProduct.price)}</strong><a class="btn btn-primary" ${stockStatus.canEnquire ? `href="${createWhatsAppLink(activeProduct, stockStatus)}" target="_blank" rel="noopener"` : "aria-disabled='true'"}>${stockStatus.canEnquire ? "Enquire on WhatsApp" : "Sold Out"}</a>`;
+  modalInfo.innerHTML = `<p class="eyebrow">${activeProduct.category}</p><h2>${activeProduct.name}</h2><p>${activeProduct.description || "Elegant jewellery selected by The Exclusive."}</p><div class="rating-line">${getRating(activeProduct) ? `&#9733; ${getRating(activeProduct).toFixed(1)} (${getReviewCount(activeProduct)} reviews)` : "No reviews yet"}</div><strong>${formatPrice(activeProduct.price)}</strong><a class="btn btn-primary" ${stockStatus.canEnquire ? createWhatsAppAttrs(activeProduct, stockStatus) : "aria-disabled='true'"}>${stockStatus.canEnquire ? "Enquire on WhatsApp" : "Sold Out"}</a><a class="text-link" href="${getProductUrl(activeProduct)}">Open full product page</a>`;
   const related = allProducts.filter((product) => product.category === activeProduct.category && product.id !== activeProduct.id).slice(0, 3);
   relatedProducts.innerHTML = related.length ? `<h3>You may also like</h3><div class="mini-product-row">${related.map((product) => `<button class="mini-product" type="button" data-product-id="${product.id}"><img src="${getProductImages(product)[0]}" alt="${product.name}" /><span>${product.name}</span></button>`).join("")}</div>` : "";
 }
@@ -364,11 +398,31 @@ function closeMenu() {
   menuToggle?.setAttribute("aria-expanded", "false");
 }
 
+async function trackWhatsAppEnquiry(link) {
+  const record = {
+    product_id: link.dataset.productId || null,
+    product_name: link.dataset.productName || null,
+    message: link.dataset.message || link.href,
+    source: "whatsapp",
+  };
+  if (isSupabaseConfigured && supabaseClient && record.product_id) {
+    const { error } = await supabaseClient.from("enquiries").insert(record);
+    if (error) console.warn("Could not track WhatsApp enquiry", error);
+  }
+}
+
+document.addEventListener("click", async (event) => {
+  const link = event.target.closest("[data-whatsapp-enquiry]");
+  if (!link) return;
+  event.preventDefault();
+  await trackWhatsAppEnquiry(link);
+  window.open(link.href, link.target || "_blank", "noopener");
+});
 // These browser-side image protections are deterrents only. Visible browser images can still be captured.
 document.addEventListener("contextmenu", (event) => event.target.closest(".product-image-wrap") && event.preventDefault());
 document.addEventListener("dragstart", (event) => event.target.closest(".product-image-wrap") && event.preventDefault());
 
-productGrid.addEventListener("click", (event) => {
+productGrid?.addEventListener("click", (event) => {
   const wishButton = event.target.closest("[data-wishlist-id]");
   const productButton = event.target.closest("[data-product-id]");
   if (wishButton) return toggleWishlist(wishButton.dataset.wishlistId);

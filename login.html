@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/images/brand/logo.png" />
     <title>Admin Login | The Exclusive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,11 +14,18 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/admin.css" />
   </head>
-  <body class="auth-page">
+  <body class="auth-page is-loading">
+    <div id="site-loader" class="site-loader" aria-label="Loading The Exclusive" role="status">
+      <div class="loader-content">
+        <div class="loader-logo">The Exclusive</div>
+        <div class="loader-line"></div>
+        <p>Elegant Jewellery</p>
+      </div>
+    </div>
     <main class="auth-shell">
       <section class="auth-card">
         <a class="logo" href="index.html" aria-label="Back to The Exclusive home">
-          <span class="logo-mark">TE</span>
+          <span class="logo-mark"><img src="assets/images/brand/logo.png" alt="" aria-hidden="true" /></span>
           <span>The Exclusive</span>
         </a>
         <div class="auth-heading">
@@ -44,5 +52,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/loader.js"></script>
   </body>
 </html>
