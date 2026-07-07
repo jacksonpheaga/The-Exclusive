@@ -186,6 +186,29 @@ const WHATSAPP_NUMBER = "26778244407";
 
 Use the real business WhatsApp number with country code, no plus sign, and no spaces.
 
+## Phase 2 Optional Product Columns
+
+Run these statements if you want to use badges, collections, gallery images, SEO fields, sorting, and ratings in Supabase:
+
+```sql
+alter table products add column if not exists gallery_image_1 text;
+alter table products add column if not exists gallery_image_2 text;
+alter table products add column if not exists gallery_image_3 text;
+alter table products add column if not exists gallery_image_4 text;
+alter table products add column if not exists collection text;
+alter table products add column if not exists is_new boolean default false;
+alter table products add column if not exists is_best_seller boolean default false;
+alter table products add column if not exists is_sale boolean default false;
+alter table products add column if not exists is_limited boolean default false;
+alter table products add column if not exists is_featured boolean default false;
+alter table products add column if not exists seo_description text;
+alter table products add column if not exists seo_keywords text;
+alter table products add column if not exists display_order integer default 0;
+alter table products add column if not exists average_rating numeric default 0;
+alter table products add column if not exists review_count integer default 0;
+```
+
+Wishlist and recently viewed products are stored in the visitor's browser with `localStorage`. Review submission and WhatsApp enquiry tracking are prepared as UI placeholders for future server-side implementation.
 ## Notes
 
 WhatsApp click-to-chat cannot attach image files automatically. The website includes the product image URL in the pre-filled WhatsApp message instead.

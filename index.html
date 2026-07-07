@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="The Exclusive offers elegant earrings, bracelets, necklaces, rings, sets, and accessories with WhatsApp ordering."
+      content="Shop The Exclusive jewellery catalogue for elegant earrings, bracelets, necklaces, rings, sets, and accessories. Enquire and order through WhatsApp."
     />
+    <link rel="canonical" href="https://theexclusive.example.com/" />
+    <meta property="og:title" content="The Exclusive | Elegant Jewellery" />
+    <meta property="og:description" content="A premium jewellery catalogue with WhatsApp enquiries." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/images/products/classic-gold-necklace.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Exclusive | Elegant Jewellery" />
+    <meta name="twitter:description" content="Browse elegant jewellery and enquire through WhatsApp." />
     <title>The Exclusive | Elegant Jewellery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,6 +41,7 @@
           <a href="#products">Products</a>
           <a href="#order">How to Order</a>
           <a href="#contact">Contact</a>
+          <a class="wishlist-nav-link" href="wishlist.html" aria-label="Open wishlist">Wishlist <span data-wishlist-count>0</span></a>
           <a href="login.html">Admin</a>
         </div>
       </nav>
@@ -89,7 +98,52 @@
           <h2>Shop by Your Style</h2>
           <p>Browse our current collection, then enquire directly on WhatsApp to confirm availability.</p>
         </div>
+        <div class="catalog-controls">
+          <label class="search-field">
+            <span>Search products</span>
+            <input type="search" data-product-search placeholder="Search by name, category, or description" autocomplete="off" />
+          </label>
+          <div class="advanced-filters" aria-label="Advanced product filters">
+            <label>
+              Price range
+              <select data-price-filter>
+                <option value="all">All prices</option>
+                <option value="0-199">Under P200</option>
+                <option value="200-349">P200 - P349</option>
+                <option value="350-99999">P350+</option>
+              </select>
+            </label>
+            <label>
+              Sort by
+              <select data-sort-filter>
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="highest-price">Highest Price</option>
+                <option value="lowest-price">Lowest Price</option>
+                <option value="best-rated">Best Rated</option>
+              </select>
+            </label>
+            <label>
+              Availability
+              <select data-availability-filter>
+                <option value="all">All</option>
+                <option value="available">Available</option>
+                <option value="low-stock">Low Stock</option>
+                <option value="sold-out">Sold Out</option>
+              </select>
+            </label>
+          </div>
+        </div>
         <div class="product-grid" data-product-grid aria-live="polite"></div>
+      </section>
+
+      <section class="section collections-section container" id="collections">
+        <div class="section-heading">
+          <p class="eyebrow">Curated collections</p>
+          <h2>Shop the Moment</h2>
+          <p>Explore jewellery selected for weddings, gifts, everyday elegance, and statement occasions.</p>
+        </div>
+        <div class="collection-grid" data-collection-grid></div>
       </section>
 
       <section class="section why-section">
@@ -116,6 +170,24 @@
             </article>
           </div>
         </div>
+      </section>
+
+      <section class="section recently-viewed-section container" data-recent-section hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Recently viewed</p>
+          <h2>Pieces You Looked At</h2>
+        </div>
+        <div class="mini-product-row" data-recently-viewed></div>
+      </section>
+
+      <section class="section instagram-section container">
+        <div class="section-heading">
+          <p class="eyebrow">Instagram</p>
+          <h2>Follow Us on Instagram</h2>
+          <p>Fresh arrivals and styling inspiration. Placeholder posts are ready for a future Meta Graph API connection.</p>
+        </div>
+        <div class="instagram-grid" data-instagram-grid></div>
+        <a class="btn btn-primary instagram-follow" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow on Instagram</a>
       </section>
 
       <section class="section order-section container" id="order">
@@ -146,6 +218,20 @@
           </article>
         </div>
       </section>
+      <div class="product-modal" data-product-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
+        <div class="modal-backdrop" data-close-modal></div>
+        <article class="modal-panel">
+          <button class="modal-close" type="button" data-close-modal aria-label="Close product details">×</button>
+          <div class="modal-gallery">
+            <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Previous image">‹</button>
+            <div class="modal-image-stage" data-modal-stage></div>
+            <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Next image">›</button>
+            <div class="modal-thumbs" data-modal-thumbs></div>
+          </div>
+          <div class="modal-info" data-modal-info></div>
+          <div class="related-products" data-related-products></div>
+        </article>
+      </div>
     </main>
 
     <footer class="footer" id="contact">
@@ -165,6 +251,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
+    <script type="application/ld+json" data-schema-json></script>
     <script src="js/main.js"></script>
   </body>
 </html>

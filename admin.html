@@ -6,20 +6,14 @@
     <title>Admin Dashboard | The Exclusive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/admin.css" />
   </head>
   <body data-require-auth>
     <header class="admin-header">
       <nav class="admin-nav container" aria-label="Admin navigation">
-        <a class="logo" href="index.html">
-          <span class="logo-mark">TE</span>
-          <span>The Exclusive</span>
-        </a>
+        <a class="logo" href="index.html"><span class="logo-mark">TE</span><span>The Exclusive</span></a>
         <div class="admin-nav-actions">
           <a class="btn btn-secondary" href="index.html">View Website</a>
           <button class="btn btn-primary" type="button" data-logout-button>Logout</button>
@@ -46,12 +40,8 @@
           </div>
           <form class="admin-form" data-product-form>
             <input type="hidden" name="id" />
-            <label>
-              Product name
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              Category
+            <label>Product name <input type="text" name="name" required /></label>
+            <label>Category
               <select name="category" required>
                 <option value="Earrings">Earrings</option>
                 <option value="Bracelets">Bracelets</option>
@@ -61,43 +51,70 @@
                 <option value="Accessories">Accessories</option>
               </select>
             </label>
-            <label>
-              Price in Pula
-              <input type="number" name="price" min="0" step="0.01" required />
+            <label>Price in Pula <input type="number" name="price" min="0" step="0.01" required /></label>
+            <label>Description <textarea name="description" rows="4"></textarea></label>
+            <label>Stock quantity <input type="number" name="stock_quantity" min="0" step="1" value="0" required /></label>
+            <label>Main product image <input type="file" name="image_file" accept="image/*" /></label>
+            <label>Or paste main image URL <input type="url" name="image_url" placeholder="https://..." /></label>
+
+            <div class="form-grid-2">
+              <label>Gallery image 1 <input type="file" name="gallery_file_1" accept="image/*" /></label>
+              <label>Gallery image 2 <input type="file" name="gallery_file_2" accept="image/*" /></label>
+              <label>Gallery image 3 <input type="file" name="gallery_file_3" accept="image/*" /></label>
+              <label>Gallery image 4 <input type="file" name="gallery_file_4" accept="image/*" /></label>
+            </div>
+            <div class="form-grid-2">
+              <label>Gallery URL 1 <input type="url" name="gallery_image_1" placeholder="https://..." /></label>
+              <label>Gallery URL 2 <input type="url" name="gallery_image_2" placeholder="https://..." /></label>
+              <label>Gallery URL 3 <input type="url" name="gallery_image_3" placeholder="https://..." /></label>
+              <label>Gallery URL 4 <input type="url" name="gallery_image_4" placeholder="https://..." /></label>
+            </div>
+
+            <label>Collection
+              <select name="collection">
+                <option value="">No collection</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Everyday">Everyday</option>
+                <option value="Gift">Gift</option>
+                <option value="Trending">Trending</option>
+              </select>
             </label>
-            <label>
-              Description
-              <textarea name="description" rows="4"></textarea>
-            </label>
-            <label>
-              Stock quantity
-              <input type="number" name="stock_quantity" min="0" step="1" value="0" required />
-            </label>
-            <label>
-              Upload product image
-              <input type="file" name="image_file" accept="image/*" />
-            </label>
-            <label>
-              Or paste image URL
-              <input type="url" name="image_url" placeholder="https://..." />
-            </label>
-            <label class="checkbox-field">
-              <input type="checkbox" name="is_visible" checked />
-              <span>Visible on public website</span>
-            </label>
+            <div class="checkbox-grid">
+              <label class="checkbox-field"><input type="checkbox" name="is_visible" checked /><span>Visible</span></label>
+              <label class="checkbox-field"><input type="checkbox" name="is_new" /><span>New Arrival</span></label>
+              <label class="checkbox-field"><input type="checkbox" name="is_best_seller" /><span>Best Seller</span></label>
+              <label class="checkbox-field"><input type="checkbox" name="is_sale" /><span>Sale</span></label>
+              <label class="checkbox-field"><input type="checkbox" name="is_limited" /><span>Limited Edition</span></label>
+              <label class="checkbox-field"><input type="checkbox" name="is_featured" /><span>Featured</span></label>
+            </div>
+            <label>SEO description <textarea name="seo_description" rows="3"></textarea></label>
+            <label>SEO keywords <input type="text" name="seo_keywords" placeholder="gold earrings, bridal jewellery" /></label>
+            <label>Display order <input type="number" name="display_order" step="1" value="0" /></label>
             <button class="btn btn-primary" type="submit" data-submit-button>Add Product</button>
             <p class="form-message" data-admin-message role="status"></p>
           </form>
         </article>
 
         <section class="admin-panel product-manager">
-          <div class="panel-heading">
-            <div>
-              <h2>Products</h2>
-              <p>Low stock and sold-out products are highlighted automatically.</p>
-            </div>
+          <div class="panel-heading"><div><h2>Products</h2><p>Search, sort, paginate, export, import, and apply bulk updates.</p></div></div>
+          <div class="admin-toolbar">
+            <input type="search" data-admin-search placeholder="Search products" />
+            <select data-admin-filter><option value="all">All</option><option value="visible">Visible</option><option value="hidden">Hidden</option><option value="low-stock">Low stock</option><option value="sold-out">Sold out</option></select>
+            <select data-admin-sort><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="name">Name</option><option value="highest-price">Highest price</option><option value="lowest-price">Lowest price</option></select>
+          </div>
+          <div class="bulk-toolbar">
+            <button class="small-btn" type="button" data-bulk-visible="true">Bulk show</button>
+            <button class="small-btn" type="button" data-bulk-visible="false">Bulk hide</button>
+            <select data-bulk-category><option value="">Bulk category</option><option value="Earrings">Earrings</option><option value="Bracelets">Bracelets</option><option value="Necklaces">Necklaces</option><option value="Rings">Rings</option><option value="Sets">Sets</option><option value="Accessories">Accessories</option></select>
+            <input type="number" min="0" step="1" data-bulk-stock placeholder="Bulk stock" />
+            <select data-bulk-badge><option value="">Bulk badge</option><option value="is_new">New Arrival</option><option value="is_best_seller">Best Seller</option><option value="is_sale">Sale</option><option value="is_limited">Limited Edition</option></select>
+            <button class="small-btn danger" type="button" data-bulk-delete>Bulk delete</button>
+            <button class="small-btn" type="button" data-export-csv>Export CSV</button>
+            <label class="small-btn import-label">Import CSV <input type="file" data-import-csv accept=".csv" hidden /></label>
           </div>
           <div class="admin-products" data-admin-products></div>
+          <div class="pagination" data-admin-pagination></div>
         </section>
       </section>
     </main>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your saved jewellery favourites from The Exclusive." />
+    <link rel="canonical" href="https://theexclusive.example.com/wishlist.html" />
+    <meta property="og:title" content="Wishlist | The Exclusive" />
+    <meta property="og:description" content="Review your favourite jewellery pieces and enquire through WhatsApp." />
+    <meta property="og:type" content="website" />
+    <title>Wishlist | The Exclusive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-wishlist-page>
+    <header class="site-header" id="home">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="logo" href="index.html" aria-label="The Exclusive home">
+          <span class="logo-mark">TE</span>
+          <span>The Exclusive</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links" data-nav-links>
+          <a href="index.html">Home</a>
+          <a href="index.html#products">Products</a>
+          <a class="wishlist-nav-link" href="wishlist.html">Wishlist <span data-wishlist-count>0</span></a>
+          <a href="login.html">Admin</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section wishlist-hero container">
+        <p class="eyebrow">Saved favourites</p>
+        <h1>Your Wishlist</h1>
+        <p>These pieces are saved on this device. Remove items or enquire directly on WhatsApp.</p>
+      </section>
+      <section class="section products-section container" id="products">
+        <div class="product-grid" data-product-grid aria-live="polite"></div>
+      </section>
+      <div class="product-modal" data-product-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
+        <div class="modal-backdrop" data-close-modal></div>
+        <article class="modal-panel">
+          <button class="modal-close" type="button" data-close-modal aria-label="Close product details">×</button>
+          <div class="modal-gallery">
+            <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Previous image">‹</button>
+            <div class="modal-image-stage" data-modal-stage></div>
+            <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Next image">›</button>
+            <div class="modal-thumbs" data-modal-thumbs></div>
+          </div>
+          <div class="modal-info" data-modal-info></div>
+          <div class="related-products" data-related-products></div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="container footer-inner">
+        <div>
+          <a class="logo footer-logo" href="index.html">
+            <span class="logo-mark">TE</span>
+            <span>The Exclusive</span>
+          </a>
+          <p>Elegant jewellery and accessories for every occasion.</p>
+        </div>
+        <a class="btn btn-secondary" data-footer-whatsapp href="https://wa.me/26778244407" target="_blank" rel="noopener">Contact on WhatsApp</a>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
