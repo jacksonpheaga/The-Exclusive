@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The Exclusive offers elegant earrings, bracelets, necklaces, rings, sets, and accessories with WhatsApp ordering."
+    />
+    <title>The Exclusive | Elegant Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="home">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="logo" href="#home" aria-label="The Exclusive home">
+          <span class="logo-mark">TE</span>
+          <span>The Exclusive</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links" data-nav-links>
+          <a href="#home">Home</a>
+          <a href="#products">Products</a>
+          <a href="#order">How to Order</a>
+          <a href="#contact">Contact</a>
+          <a href="login.html">Admin</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section">
+        <div class="hero-inner container">
+          <div class="hero-copy">
+            <p class="eyebrow">Jewellery, gifts, and refined accessories</p>
+            <h1>Elegant Jewellery for Every Occasion</h1>
+            <p>
+              Discover stylish earrings, bracelets, necklaces, rings, and accessories selected
+              for everyday beauty, celebrations, gifting, and confident finishing touches.
+            </p>
+            <a class="btn btn-primary" href="#products">Shop the Collection</a>
+          </div>
+          <div class="hero-showcase" aria-label="Featured jewellery preview">
+            <img
+              src="assets/images/products/classic-gold-necklace.svg"
+              alt="Classic gold necklace from The Exclusive"
+            />
+            <div class="hero-badge">
+              <span>Curated</span>
+              <strong>Luxury Finds</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="filter-bar" aria-label="Product categories">
+        <div class="filter-shell container">
+          <button class="filter-arrow" type="button" aria-label="Scroll categories left" data-filter-prev>
+            <span aria-hidden="true"></span>
+          </button>
+          <div class="filter-scroll" data-filter-list>
+            <button class="filter-btn active" type="button" data-category="All">All</button>
+            <button class="filter-btn" type="button" data-category="Earrings">Earrings</button>
+            <button class="filter-btn" type="button" data-category="Bracelets">Bracelets</button>
+            <button class="filter-btn" type="button" data-category="Necklaces">Necklaces</button>
+            <button class="filter-btn" type="button" data-category="Rings">Rings</button>
+            <button class="filter-btn" type="button" data-category="Sets">Sets</button>
+            <button class="filter-btn" type="button" data-category="Accessories">Accessories</button>
+          </div>
+          <button class="filter-arrow filter-arrow-next" type="button" aria-label="Scroll categories right" data-filter-next>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section products-section container" id="products">
+        <div class="section-heading">
+          <p class="eyebrow">Featured pieces</p>
+          <h2>Shop by Your Style</h2>
+          <p>Browse our current collection, then enquire directly on WhatsApp to confirm availability.</p>
+        </div>
+        <div class="product-grid" data-product-grid aria-live="polite"></div>
+      </section>
+
+      <section class="section why-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Why choose us</p>
+            <h2>Polished Pieces, Personal Service</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <span>01</span>
+              <h3>Elegant Selection</h3>
+              <p>Jewellery chosen for clean detail, flattering finishes, and easy styling.</p>
+            </article>
+            <article class="feature">
+              <span>02</span>
+              <h3>Simple Enquiries</h3>
+              <p>Ask about any piece instantly with a pre-filled WhatsApp message.</p>
+            </article>
+            <article class="feature">
+              <span>03</span>
+              <h3>Gift Ready</h3>
+              <p>Find polished options for birthdays, celebrations, events, and everyday treats.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section order-section container" id="order">
+        <div class="section-heading">
+          <p class="eyebrow">How to order</p>
+          <h2>From Browsing to WhatsApp</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <strong>1</strong>
+            <h3>Browse Products</h3>
+            <p>Explore jewellery by category and find the pieces you love.</p>
+          </article>
+          <article class="step">
+            <strong>2</strong>
+            <h3>Click Enquire</h3>
+            <p>Use the WhatsApp button on any product card.</p>
+          </article>
+          <article class="step">
+            <strong>3</strong>
+            <h3>Chat on WhatsApp</h3>
+            <p>Your message opens with the product details already included.</p>
+          </article>
+          <article class="step">
+            <strong>4</strong>
+            <h3>Confirm Order</h3>
+            <p>Confirm availability, collection, delivery, and payment details.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="container footer-inner">
+        <div>
+          <a class="logo footer-logo" href="#home">
+            <span class="logo-mark">TE</span>
+            <span>The Exclusive</span>
+          </a>
+          <p>Elegant jewellery and accessories for every occasion.</p>
+        </div>
+        <a class="btn btn-secondary" data-footer-whatsapp href="https://wa.me/26778244407?text=Hello%20The%20Exclusive%2C%20I%20would%20like%20to%20enquire%20about%20your%20jewellery%20collection." target="_blank" rel="noopener">
+          Contact on WhatsApp
+        </a>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

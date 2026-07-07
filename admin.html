@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | The Exclusive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body data-require-auth>
+    <header class="admin-header">
+      <nav class="admin-nav container" aria-label="Admin navigation">
+        <a class="logo" href="index.html">
+          <span class="logo-mark">TE</span>
+          <span>The Exclusive</span>
+        </a>
+        <div class="admin-nav-actions">
+          <a class="btn btn-secondary" href="index.html">View Website</a>
+          <button class="btn btn-primary" type="button" data-logout-button>Logout</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="admin-main container">
+      <section class="admin-hero">
+        <div>
+          <p class="eyebrow">Inventory dashboard</p>
+          <h1>Manage Product Catalogue</h1>
+          <p>Add jewellery, upload images, update stock levels, and control what customers can see.</p>
+        </div>
+      </section>
+
+      <section class="summary-grid" data-summary-grid aria-label="Inventory summary"></section>
+
+      <section class="admin-layout">
+        <article class="admin-panel">
+          <div class="panel-heading">
+            <h2 data-form-title>Add Product</h2>
+            <button class="text-button" type="button" data-reset-form>Clear form</button>
+          </div>
+          <form class="admin-form" data-product-form>
+            <input type="hidden" name="id" />
+            <label>
+              Product name
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Category
+              <select name="category" required>
+                <option value="Earrings">Earrings</option>
+                <option value="Bracelets">Bracelets</option>
+                <option value="Necklaces">Necklaces</option>
+                <option value="Rings">Rings</option>
+                <option value="Sets">Sets</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </label>
+            <label>
+              Price in Pula
+              <input type="number" name="price" min="0" step="0.01" required />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4"></textarea>
+            </label>
+            <label>
+              Stock quantity
+              <input type="number" name="stock_quantity" min="0" step="1" value="0" required />
+            </label>
+            <label>
+              Upload product image
+              <input type="file" name="image_file" accept="image/*" />
+            </label>
+            <label>
+              Or paste image URL
+              <input type="url" name="image_url" placeholder="https://..." />
+            </label>
+            <label class="checkbox-field">
+              <input type="checkbox" name="is_visible" checked />
+              <span>Visible on public website</span>
+            </label>
+            <button class="btn btn-primary" type="submit" data-submit-button>Add Product</button>
+            <p class="form-message" data-admin-message role="status"></p>
+          </form>
+        </article>
+
+        <section class="admin-panel product-manager">
+          <div class="panel-heading">
+            <div>
+              <h2>Products</h2>
+              <p>Low stock and sold-out products are highlighted automatically.</p>
+            </div>
+          </div>
+          <div class="admin-products" data-admin-products></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
